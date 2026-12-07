@@ -2686,6 +2686,8 @@ body.panel .profiles #save { height: 25px; } /* the field's: the line keeps its 
 .pq-card.stale > .pq-sub { white-space: normal; text-overflow: clip; overflow-wrap: anywhere; }
 .pq-card.stale > .pq-sub > .pq-say { white-space: normal; text-overflow: clip; }
 .pq-card > .pq-asof { grid-column: 1 / -1; }
+/* under the rings, the card's whole width: the column beside the name is theirs */
+.pq-card > .credit-days { grid-column: 1 / -1; margin-top: 2px; }
 .pq-card > .quota-balance { grid-column: 1 / -1; margin-top: 4px; }
 .pq-card .skeleton.sk-aq { width: 130px; height: 9px; border-radius: 4px; }
 .pq-card .skeleton.sk-ring { width: 34px; height: 34px; border-radius: 50%; }

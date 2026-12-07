@@ -145,8 +145,8 @@ the full card's rings, Usage and the menu bar do, unless it isn't started
 (`idle`: its reset within ten minutes of a whole `period` after the
 card's `readAt`, as ChatGPT reports a window before its first request,
 the reset moving on with every read; `idle` in `codex_warmup.go`). The meters of a card share one grid column.
-Rings, the cycle spark, pace, Codex's reset and credit controls and the
-card's actions stay in the full card only. The cards are
+Rings, the cycle spark, pace, Codex's reset and credit controls, the
+credits used today and the card's actions stay in the full card only. The cards are
 [`panelcompact.js`](../../internal/gui/assets/panelcompact.js)'s
 `panelCard`, which `renderPanelQuota` loads before it draws the tab and
 which falls back to `panelQuotaCard` if the file fails to load. Usage ›
@@ -983,6 +983,21 @@ with a `limit` (WorkBuddy's credits) gets a line, used or left as the
 rest, named by its window when the card has several; a window with a
 share only keeps its ring alone. The line wraps in a narrow panel
 (#7946, SkyeBeFreeman; `usage-all-accounts.test.cjs`).
+
+Under those lines and any wallet, the full panel card says what each of
+its credits pools used today, a line a pool, named when there are
+several (`creditsToday` in
+[`page.js`](../../internal/gui/assets/plugins/usage/page.js), which
+draws each with the Usage card's `creditDays` for the period `today`):
+the same count, words and tooltip as the Usage card's credits a day. It
+is today by the computer's own day, never the window's Usage period nor
+the panel's Usage tab's: the Allowances tab has no period. The days are
+the card's `daily` and `moreDaily` after `withoutHiddenRows`, so a pool
+whose row the Usage page hides, or whose window counts only models the
+account doesn't serve, has no line. A pool with nothing used today says
+0. `panel-credit-today.test.cjs` covers it in both engines, all five
+languages, at 440 and 360px, with the browser in UTC and UTC+14 and its
+clock held, 00:05 included.
 
 Below the strip each account of a card with several is a card of its own
 inside the provider's (`.subscription-acct`, a box on `--card-2` with a
